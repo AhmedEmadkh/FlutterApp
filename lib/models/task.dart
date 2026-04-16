@@ -1,57 +1,33 @@
 class Task {
   int? id;
   String? title;
-  String? Desc;
-  String? Category;
+  String? description;
+  String? category;
   bool isDone;
   Task({
     this.id,
     required this.title,
-    required this.Desc,
-    required this.Category,
+    required this.description,
+    required this.category,
     this.isDone = false,
   });
-  Map<String, dynamic> toMap() {
-    return {
-      'id': id,
-      'title': title,
-      'Desc': Desc,
-      'Category': Category,
-      'isDone': isDone ? 1 : 0,
-    };
-  }
-
-  static Task fromMap(Map<String, dynamic> taskmap) {
+  factory Task.fromJson(Map<String, dynamic> json) {
     return Task(
-      id: taskmap['id'],
-      title: taskmap['title'],
-      Desc: taskmap['Desc'],
-      Category: taskmap['Category'],
-      isDone: (taskmap['isDone'] as int) == 1,
+      id: json['id'],
+      title: json['title'],
+      description: json['description'],
+      category: json['category'],
+      isDone: json['is_done'] ?? false,
     );
+  }
+  Map<String, dynamic> toJson() {
+    return {
+      'title': title,
+      'description': description,
+      'category': category,
+      'is_done': isDone,
+    };
   }
 }
 
 List<String> categories = ['Work', 'Personal', 'Shopping', 'Study'];
-List<Task> tasks = [
-  Task(
-    title: "Finish Flutter project",
-    Desc: "Complete the task manager UI",
-    Category: "Work",
-  ),
-  Task(
-    title: "Buy groceries",
-    Desc: "Milk, Eggs, Bread, Fruits",
-    Category: "Shopping",
-  ),
-  Task(
-    title: "Study Flutter",
-    Desc: "Learn navigation and state management",
-    Category: "Study",
-  ),
-  Task(
-    title: "Call a friend",
-    Desc: "Check how he is doing",
-    Category: "Personal",
-  ),
-];

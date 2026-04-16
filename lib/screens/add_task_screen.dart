@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:lab_app/data/tasks_repository.dart';
+import 'package:lab_app/data/remote_tasks_repository.dart';
 import 'package:lab_app/models/task.dart';
 
 class AddTaskScreen extends StatefulWidget {
@@ -26,14 +26,13 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
       ).showSnackBar(SnackBar(content: Text("Please fill all the fields")));
       return;
     }
-    final repo = TasksRepository();
-    final newTask = Task(
-      id: DateTime.now().microsecondsSinceEpoch,
+    final repo = RemoteTasksRepository();
+    Task newTask = Task(
       title: titleController.text,
-      Desc: descController.text,
-      Category: selectedCategory,
+      description: descController.text,
+      category: selectedCategory,
     );
-    await repo.insertTask(newTask);
+    await repo.createTask(newTask);
     Navigator.pop(context);
   }
 

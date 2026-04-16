@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:lab_app/data/tasks_repository.dart';
+import 'package:lab_app/data/remote_tasks_repository.dart';
 import 'package:lab_app/models/task.dart';
 import 'package:lab_app/screens/add_task_screen.dart';
 
@@ -11,7 +11,7 @@ class TaskListScreen extends StatefulWidget {
 }
 
 class _TaskListScreenState extends State<TaskListScreen> {
-  final TasksRepository repo = TasksRepository();
+  final RemoteTasksRepository repo = RemoteTasksRepository();
   List<Task> tasks = [];
   @override
   void initState() {
@@ -24,6 +24,34 @@ class _TaskListScreenState extends State<TaskListScreen> {
     setState(() {
       tasks = loadedTasks;
     });
+  }
+
+  void showDeleteDialog(int index) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text("Delete Task"),
+          content: Text("Are you sure?"),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: Text("Cancel"),
+            ),
+            TextButton(
+              onPressed: () async {
+                await repo.deleteTask(tasks[index].id!);
+                loadTasks();
+                Navigator.pop(context);
+              },
+              child: Text("Delete"),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   Widget build(BuildContext context) {
@@ -50,12 +78,11 @@ class _TaskListScreenState extends State<TaskListScreen> {
             padding: const EdgeInsets.all(8.0),
             child: ListTile(
               title: Text(tasks[index].title!),
-              subtitle: Text(tasks[index].Desc!),
-              leading: Text(tasks[index].Category!),
+              subtitle: Text(tasks[index].description!),
+              leading: Text(tasks[index].category!),
               trailing: IconButton(
-                onPressed: () async {
-                  await repo.deleteTask(tasks[index].id!);
-                  loadTasks();
+                onPressed: () {
+                  showDeleteDialog(index);
                 },
                 icon: Icon(Icons.delete),
                 color: Colors.red,
